@@ -9,7 +9,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
 
-# ===== НАСТРОЙКИ =====
 url = "https://www.wildberries.ru/__internal/u-search/exactmatch/ru/common/v18/search?ab_testing=false&appType=1&curr=rub&dest=-1257786&hide_vflags=4294967296&lang=ru&page={}&query=%D0%BF%D0%B0%D0%BB%D1%8C%D1%82%D0%BE+%D0%B8%D0%B7+%D0%BD%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9+%D1%88%D0%B5%D1%80%D1%81%D1%82%D0%B8&resultset=catalog&sort=popular&spp=30&suppressSpellcheck=false"
 
 opts = Options()
@@ -22,7 +21,6 @@ wait = WebDriverWait(driver, 10)
 items = []
 page = 0
 
-# ===== ПАРСИНГ API =====
 while True:
     print("page:", page)
 
@@ -71,15 +69,12 @@ while True:
     page += 1
 
 
-# ===== ФУНКЦИИ =====
-
 def open_block():
     try:
         btn = wait.until(lambda d: d.find_element(By.CSS_SELECTOR, "span.btnDetailText--nrkiv"))
         btn.click()
     except:
         pass
-
 
 def get_desc():
     for _ in range(20):
@@ -96,7 +91,6 @@ def get_desc():
 
     return ""
 
-
 def get_country():
     try:
         label = wait.until(lambda d: d.find_element(
@@ -107,7 +101,6 @@ def get_country():
         return val.text.strip()
     except:
         return ""
-
 
 def get_imgs():
     start = time.time()
@@ -134,7 +127,6 @@ def get_imgs():
     return ", ".join(sorted(imgs))
 
 
-# ===== НОВОЕ: СЕЛЛЕР С ОЖИДАНИЕМ =====
 def get_seller():
     for _ in range(15):
         try:
@@ -152,8 +144,6 @@ def get_seller():
 
     return ""
 
-
-# ===== ДОБОР ДАННЫХ =====
 for i, p in enumerate(items):
     print(i + 1, "/", len(items))
 
@@ -178,8 +168,6 @@ for i, p in enumerate(items):
 
 driver.quit()
 
-
-# ===== СОХРАНЕНИЕ =====
 if items:
     df = pd.DataFrame(items)
     df.to_excel("all_products.xlsx", index=False)
